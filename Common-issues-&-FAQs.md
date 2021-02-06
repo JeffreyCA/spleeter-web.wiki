@@ -1,7 +1,36 @@
 ### How do I update Spleeter Web?
 **If you are updating from v1.0 or earlier and you use Docker to run Spleeter Web, please note that the database backend has changed from PostgreSQL to SQLite. Please backup your track list as the data in the DB will not carry over when updating. Your media files will not be impacted.**
 
-First, do a `git pull` to fetch the latest changes. Then, if you are using Docker, just re-run `docker-compose` with the `--build` flag to re-build the containers. If you are not using Docker, you will need to re-run `pip install -r requirements` and `python manage.py migrate` and `npm install` (in the `frontend` directory).
+First, do a `git pull` to fetch the latest changes. Then, depending on if you're using Docker or not, do the following:
+
+#### Using prebuilt Docker images
+```sh
+# For regular CPU separation
+spleeter-web$ docker-compose -f docker-compose.yml -f docker-compose.dev.yml down && \
+              docker-compose -f docker-compose.yml -f docker-compose.dev.yml pull && \
+              docker system prune && \
+              docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+# For GPU separation
+spleeter-web$ docker-compose -f docker-compose.gpu.yml -f docker-compose.dev.yml down && \
+              docker-compose -f docker-compose.gpu.yml -f docker-compose.dev.yml pull && \
+              docker system prune && \
+              docker-compose -f docker-compose.gpu.yml -f docker-compose.dev.yml up
+```
+
+#### Building Docker images from source
+```sh
+# For regular CPU separation
+spleeter-web$ docker-compose -f docker-compose.yml -f docker-compose.build.yml -f docker-compose.dev.yml down && \
+              docker-compose -f docker-compose.yml -f docker-compose.build.yml -f docker-compose.dev.yml up --build
+
+# For GPU separation
+spleeter-web$ docker-compose -f docker-compose.gpu.yml -f docker-compose.build.gpu.yml -f docker-compose.dev.yml down && \
+              docker-compose -f docker-compose.gpu.yml -f docker-compose.build.gpu.yml -f docker-compose.dev.yml up --build
+```
+
+#### Without Docker
+You will need to re-run `pip install -r requirements` and `python manage.py migrate` and `npm install` (in the `frontend` directory).
 
 ### I get a CORS error when trying to play a dynamic mix.
 
