@@ -38,6 +38,8 @@ To play a dynamic mix, you will need to configure your storage service's CORS se
 
 For more information on how to do this on Azure, see [this](https://docs.microsoft.com/en-us/rest/api/storageservices/cross-origin-resource-sharing--cors--support-for-the-azure-storage-services).
 
+If you have `ENABLE_CROSS_ORIGIN_HEADERS` set, then you'll need to also set the `Cross-Origin-Resource-Policy` response headers to `cross-origin`. See [this](https://web.dev/coop-coep/) for more details.
+
 ### Tracks don't play on Safari.
 
 It's recommended to use Chrome or Firefox. Safari is not well-supported at the moment. If you imported a track through YouTube, chances are that it downloaded the audio track as WebM, which Safari cannot play.
